@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Credit Risk Prediction</title>
+</head>
+<body style="background-color: #ffe8e8; display: flex; justify-content: center; align-items: center; height: 100vh; font-size: 18px;">
+
+    <div style="background-color: rgb(252, 235, 235); padding: 40px 60px; border-radius: 10px; box-shadow: 2px 2px 12px rgba(0,0,0,0.2); text-align: center;">
+
+        <h2 style="font-size: 26px;">Credit Risk Prediction</h2>
+
+        <form method="POST" action="/predict">
+            <table style="margin: 0 auto; text-align: left;">
+                <tr>
+                    <td><label for="Age">Age:</label></td>
+                    <td><input type="number" step="any" name="Age" required style="width: 220px; font-size: 16px;"></td>
+                </tr>
+                <tr>
+                    <td><label for="Debt">Debt:</label></td>
+                    <td><input type="number" step="any" name="Debt" required style="width: 220px; font-size: 16px;"></td>
+                </tr>
+                <tr>
+                    <td><label for="YearsEmployed">Years Employed:</label></td>
+                    <td><input type="number" step="any" name="YearsEmployed" required style="width: 220px; font-size: 16px;"></td>
+                </tr>
+                <tr>
+                    <td><label for="CreditScore">Credit Score:</label></td>
+                    <td><input type="number" step="any" name="CreditScore" required style="width: 220px; font-size: 16px;"></td>
+                </tr>
+                <tr>
+                    <td><label for="ZipCode">Zip Code:</label></td>
+                    <td><input type="number" step="any" name="ZipCode" required style="width: 220px; font-size: 16px;"></td>
+                </tr>
+                <tr>
+                    <td><label for="Income">Income:</label></td>
+                    <td><input type="number" step="any" name="Income" required style="width: 220px; font-size: 16px;"></td>
+                </tr>
+            </table>
+
+            <div style="margin-top: 25px;">
+                <button type="submit" style="font-size: 18px; padding: 6px 16px;">Predict</button>
+            </div>
+        </form>
+
+        {% if prediction %}
+            <h3 style="margin-top: 25px; font-size: 20px;">{{ prediction }}</h3>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
